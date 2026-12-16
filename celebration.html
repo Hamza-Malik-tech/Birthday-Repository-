@@ -18,8 +18,8 @@
   <!-- Settings first: they set the theme colors before the page paints -->
   <script src="config.js"></script>
   <script src="custom.js"></script>
-  <script src="lib/themes.js"></script>
-  <script src="lib/settings.js"></script>
+  <script src="themes.js"></script>
+  <script src="settings.js"></script>
 
   <script type="importmap">
     {
@@ -30,16 +30,16 @@
     }
   </script>
   <!-- Project scripts are classic scripts (no type="module") so a double-click (file://) works -->
-  <script src="js/lib/icons.js" defer></script>
-  <script src="js/lib/anim.js" defer></script>
-  <script src="js/lib/kit.js" defer></script>
-  <script src="js/lib/transition.js" defer></script>
-  <script src="js/photos-data.js" defer></script>
-  <script src="js/celebration/cake.js" defer></script>
-  <script src="js/celebration/gallery.js" defer></script>
-  <script src="js/celebration/effects.js" defer></script>
-  <script src="js/celebration.js" defer></script>
-  <script src="js/celebration/music.js" defer></script>
+  <script src="icons.js" defer></script>
+  <script src="anim.js" defer></script>
+  <script src="lib/kit.js" defer></script>
+  <script src="lib/transition.js" defer></script>
+  <script src="photos-data.js" defer></script>
+  <script src="cake.js" defer></script>
+  <script src="gallery.js" defer></script>
+  <script src="effects.js" defer></script>
+  <script src="celebration.js" defer></script>
+  <script src="music.js" defer></script>
   <!-- Three.js from the CDN through a dynamic import() (allowed on file://); exposes window.THREE -->
   <script>
     Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js')])
