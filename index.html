@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>A birthday letter</title>
+  <meta name="description" content="An interactive 3D birthday letter." />
+  <meta name="theme-color" content="#1a0c12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23d6b273%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%278%27 width=%2718%27 height=%274%27 rx=%271%27/%3E%3Cpath d=%27M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5%27/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/letter.css" />
+
+  <!-- Settings first: they set the theme colors before the page paints -->
+  <script src="js/config.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/lib/themes.js"></script>
+  <script src="js/lib/settings.js"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- Project scripts are classic scripts (no type="module") so a double-click (file://) works -->
+  <script src="js/lib/icons.js" defer></script>
+  <script src="js/lib/anim.js" defer></script>
+  <script src="js/lib/kit.js" defer></script>
+  <script src="js/lib/transition.js" defer></script>
+  <script src="js/letter/envelope.js" defer></script>
+  <script src="js/letter.js" defer></script>
+  <!-- Three.js from the CDN through a dynamic import() (allowed on file://); exposes window.THREE -->
+  <script>
+    Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js')])
+      .then(function (m) {
+        window.THREE = Object.assign({ RoomEnvironment: m[1].RoomEnvironment }, m[0]);
+        dispatchEvent(new Event('three-ready'));
+      })
+      .catch(function () {
+        window.THREE_FAILED = true;
+        dispatchEvent(new Event('three-error'));
+      });
+  </script>
+</head>
+<body class="page-letter">
+  <canvas id="scene" aria-hidden="true"></canvas>
+  <div class="dim" aria-hidden="true"></div>
+
+  <!-- Welcome -->
+  <main class="intro" id="intro">
+    <header class="intro-head">
+      <p class="eyebrow"><i data-lucide="sparkles"></i><span data-text="letter.eyebrow">Just for you</span></p>
+      <h1 class="intro-title" data-text="letter.introTitle">A letter for you</h1>
+    </header>
+    <div class="intro-actions">
+      <button class="btn btn-gold" id="openBtn" type="button">
+        <i data-lucide="mail-open"></i><span>Open the letter</span>
+      </button>
+      <p class="hint">or tap the envelope</p>
+    </div>
+  </main>
+
+  <!-- Unfolded letter -->
+  <section class="letter-stage" id="letterStage" aria-hidden="true" aria-label="Birthday letter">
+    <article class="paper" id="paper" tabindex="-1">
+      <div class="paper-inner">
+        <header class="paper-head">
+          <p class="paper-to" data-text="letter.to">Dear friend</p>
+          <span class="ornament" data-ornament></span>
+        </header>
+
+        <div class="paper-body" id="letterBody"></div>
+
+        <footer class="paper-foot">
+          <button class="btn btn-gold" id="toSurprise" type="button">
+            <i data-lucide="gift"></i><span data-text="letter.button">Discover your surprise</span>
+          </button>
+        </footer>
+      </div>
+    </article>
+    <div class="scroll-cue" id="scrollCue" aria-hidden="true">
+      <i data-lucide="chevrons-down"></i>
+    </div>
+  </section>
+
+  <!-- Transition veil -->
+  <div class="veil" id="veil" aria-hidden="true">
+    <div class="veil-content">
+      <i data-lucide="gift"></i>
+      <p id="veilText">Just a moment</p>
+    </div>
+  </div>
+</body>
+</html>

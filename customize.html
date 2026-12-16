@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Customize the celebration</title>
+  <meta name="description" content="Personalize the birthday letter and 3D celebration: names, age, messages, theme, photos and music." />
+  <meta name="theme-color" content="#1a0c12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23d6b273%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%278%27 width=%2718%27 height=%274%27 rx=%271%27/%3E%3Cpath d=%27M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5%27/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/customize.css" />
+
+  <script src="js/config.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/lib/themes.js"></script>
+  <script src="js/lib/settings.js"></script>
+  <script src="js/presets.js" defer></script>
+  <script src="js/photos-data.js" defer></script>
+  <script src="js/lib/icons.js" defer></script>
+  <script src="js/customize.js" defer></script>
+</head>
+<body class="page-customize">
+  <header class="topbar">
+    <div class="brand">
+      <span class="brand-mark"><i data-lucide="cake"></i></span>
+      <div>
+        <p class="brand-kicker">Birthday studio</p>
+        <h1 class="brand-title">Customize the celebration</h1>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <span class="save-state" id="saveState" role="status" aria-live="polite"><i data-lucide="check"></i><span>Saved in this browser</span></span>
+      <a class="btn btn-small" href="index.html" target="_blank" rel="noopener"><i data-lucide="mail-open"></i><span>Open the letter</span></a>
+      <a class="btn btn-small btn-gold" href="celebration.html" target="_blank" rel="noopener"><i data-lucide="party-popper"></i><span>Open the celebration</span></a>
+    </div>
+  </header>
+
+  <div class="studio">
+    <form class="editor" id="editor" autocomplete="off" novalidate>
+
+      <!-- 1 · Person -->
+      <section class="panel" aria-labelledby="h-person">
+        <header class="panel-head">
+          <span class="panel-num">1</span>
+          <div>
+            <h2 id="h-person">Who is celebrating?</h2>
+            <p>These details fill every message automatically.</p>
+          </div>
+        </header>
+        <div class="grid-3">
+          <label class="field">
+            <span class="label">Their name</span>
+            <input type="text" name="name" maxlength="40" required placeholder="Their first name or nickname" />
+          </label>
+          <label class="field">
+            <span class="label">New age <em>optional</em></span>
+            <input type="number" name="age" min="1" max="120" inputmode="numeric" placeholder="e.g. 30" />
+          </label>
+          <label class="field">
+            <span class="label">From <em>optional</em></span>
+            <input type="text" name="from" maxlength="60" placeholder="e.g. Your name, or All of us" />
+          </label>
+        </div>
+        <p class="tip"><i data-lucide="info"></i><span>In any text below you can write <code>{name}</code>, <code>{age}</code>, <code>{ordinal}</code> (like 30th) or <code>{from}</code>. Without an age, <code>{ordinal}</code> and <code>{age}</code> simply disappear.</span></p>
+      </section>
+
+      <!-- 2 · Occasion -->
+      <section class="panel" aria-labelledby="h-occasion">
+        <header class="panel-head">
+          <span class="panel-num">2</span>
+          <div>
+            <h2 id="h-occasion">Pick a starting point</h2>
+            <p>Each style fills in every message and suggests a look. You can edit everything afterwards.</p>
+          </div>
+        </header>
+        <div class="presets" id="presets" role="list"></div>
+      </section>
+
+      <!-- 3 · Look -->
+      <section class="panel" aria-labelledby="h-look">
+        <header class="panel-head">
+          <span class="panel-num">3</span>
+          <div>
+            <h2 id="h-look">Look and feel</h2>
+            <p>Colors of the pages, the envelope, the cake and the 3D decorations.</p>
+          </div>
+        </header>
+        <div class="themes" id="themes" role="radiogroup" aria-label="Theme"></div>
+        <div class="grid-2 look-options">
+          <fieldset class="field">
+            <legend class="label">Floating decorations</legend>
+            <div class="segmented" id="decor" role="radiogroup" aria-label="Floating decorations">
+              <label><input type="radio" name="decor" value="auto" /><span>Theme default</span></label>
+              <label><input type="radio" name="decor" value="hearts" /><span><i data-lucide="heart"></i>Hearts</span></label>
+              <label><input type="radio" name="decor" value="stars" /><span><i data-lucide="star"></i>Stars</span></label>
+              <label><input type="radio" name="decor" value="mixed" /><span>Both</span></label>
+            </div>
+          </fieldset>
+          <label class="field">
+            <span class="label">Candles on the cake</span>
+            <select name="candles" id="candles"></select>
+          </label>
+        </div>
+      </section>
+
+      <!-- 4 · Letter -->
+      <section class="panel" aria-labelledby="h-letter">
+        <header class="panel-head">
+          <span class="panel-num">4</span>
+          <div>
+            <h2 id="h-letter">The letter</h2>
+            <p>The first page: an envelope that opens into a handwritten-style letter.</p>
+          </div>
+        </header>
+        <div class="grid-2">
+          <label class="field"><span class="label">Small line above the title</span><input type="text" name="letter.eyebrow" maxlength="60" /></label>
+          <label class="field"><span class="label">Welcome title</span><input type="text" name="letter.introTitle" maxlength="70" /></label>
+          <label class="field"><span class="label">Letter heading</span><input type="text" name="letter.to" maxlength="50" /></label>
+          <label class="field"><span class="label">Opening line</span><input type="text" name="letter.greeting" maxlength="90" /></label>
+        </div>
+        <label class="field">
+          <span class="label">Message <em>leave an empty line between paragraphs</em></span>
+          <textarea name="letter.paragraphs" rows="12"></textarea>
+        </label>
+        <div class="grid-3">
+          <label class="field"><span class="label">Sign-off</span><input type="text" name="letter.signoff" maxlength="50" /></label>
+          <label class="field"><span class="label">Signature</span><input type="text" name="letter.signature" maxlength="60" /></label>
+          <label class="field"><span class="label">Button to the celebration</span><input type="text" name="letter.button" maxlength="40" /></label>
+        </div>
+      </section>
+
+      <!-- 5 · Celebration -->
+      <section class="panel" aria-labelledby="h-party">
+        <header class="panel-head">
+          <span class="panel-num">5</span>
+          <div>
+            <h2 id="h-party">The celebration</h2>
+            <p>The second page: the 3D cake, the floating photos and the surprise card.</p>
+          </div>
+        </header>
+        <div class="grid-2">
+          <label class="field"><span class="label">Title, first line</span><input type="text" name="celebration.kicker" maxlength="50" /></label>
+          <label class="field"><span class="label">Title, big script line</span><input type="text" name="celebration.title" maxlength="30" /></label>
+        </div>
+        <label class="field"><span class="label">Dedication under the title</span><textarea name="celebration.dedication" rows="2" maxlength="200"></textarea></label>
+        <label class="field"><span class="label">Message when the candles are blown out</span><input type="text" name="celebration.wish" maxlength="50" /></label>
+        <div class="grid-2">
+          <label class="field"><span class="label">Surprise card title</span><input type="text" name="celebration.cardTitle" maxlength="60" /></label>
+          <label class="field"><span class="label">Surprise card signature</span><input type="text" name="celebration.cardSign" maxlength="80" /></label>
+        </div>
+        <label class="field"><span class="label">Surprise card message</span><textarea name="celebration.cardMessage" rows="3" maxlength="320"></textarea></label>
+      </section>
+
+      <!-- 6 · Photos -->
+      <section class="panel" aria-labelledby="h-photos">
+        <header class="panel-head">
+          <span class="panel-num">6</span>
+          <div>
+            <h2 id="h-photos">Photos</h2>
+            <p>Up to 12 pictures float around the cake, always shown whole, never cropped.</p>
+          </div>
+        </header>
+        <div class="photo-grid" id="photoGrid"></div>
+        <div class="dropzone" id="dropzone">
+          <i data-lucide="image-plus"></i>
+          <p><strong>Drop photos here</strong> or</p>
+          <label class="btn btn-small">
+            <i data-lucide="upload"></i><span>Choose photos</span>
+            <input type="file" id="photoInput" accept="image/*" multiple hidden />
+          </label>
+          <p class="hint-small">JPG, PNG or WebP. They are resized automatically for smooth playback.</p>
+        </div>
+        <div class="row-actions">
+          <button class="btn btn-small btn-ghost" type="button" id="photosDefault"><i data-lucide="rotate-ccw"></i><span>Use the included illustrations</span></button>
+          <button class="btn btn-small btn-ghost" type="button" id="photosClear"><i data-lucide="trash-2"></i><span>Remove all photos</span></button>
+        </div>
+      </section>
+
+      <!-- 7 · Music -->
+      <section class="panel" aria-labelledby="h-music">
+        <header class="panel-head">
+          <span class="panel-num">7</span>
+          <div>
+            <h2 id="h-music">Music</h2>
+            <p>Plays softly in a loop on the celebration page, with a pause button.</p>
+          </div>
+        </header>
+        <div class="music-row">
+          <label class="switch">
+            <input type="checkbox" name="music.enabled" />
+            <span class="switch-ui" aria-hidden="true"></span>
+            <span>Play background music</span>
+          </label>
+          <label class="field field-inline">
+            <span class="label">Volume</span>
+            <input type="range" name="music.volume" min="0.1" max="1" step="0.05" />
+          </label>
+        </div>
+        <div class="track">
+          <span class="track-icon"><i data-lucide="music"></i></span>
+          <div class="track-info">
+            <p class="track-name" id="trackName">Happy Birthday (music box)</p>
+            <p class="track-note" id="trackNote">Included instrumental, loops seamlessly</p>
+          </div>
+          <button class="btn btn-icon btn-small" type="button" id="trackPlay" aria-label="Listen" title="Listen"><i data-lucide="volume-2"></i></button>
+        </div>
+        <div class="row-actions">
+          <label class="btn btn-small">
+            <i data-lucide="upload"></i><span>Use my own song</span>
+            <input type="file" id="musicInput" accept="audio/*" hidden />
+          </label>
+          <button class="btn btn-small btn-ghost" type="button" id="musicDefault" hidden><i data-lucide="rotate-ccw"></i><span>Back to the included song</span></button>
+        </div>
+        <audio id="trackAudio" preload="none"></audio>
+      </section>
+
+      <!-- 8 · Share -->
+      <section class="panel" aria-labelledby="h-share">
+        <header class="panel-head">
+          <span class="panel-num">8</span>
+          <div>
+            <h2 id="h-share">Save and share</h2>
+            <p>Every change is saved in this browser right away. To send the celebration to someone else:</p>
+          </div>
+        </header>
+        <ol class="steps">
+          <li>Click <strong>Download custom.js</strong> below.</li>
+          <li>Put it in the <code>js</code> folder of this project, replacing the existing <code>custom.js</code>.</li>
+          <li>Share the whole folder (zip it), or put it online with any static host such as GitHub Pages or Netlify. The recipient just opens <code>index.html</code>.</li>
+        </ol>
+        <label class="switch">
+          <input type="checkbox" name="showEditButton" />
+          <span class="switch-ui" aria-hidden="true"></span>
+          <span>Show the small "Customize" button on the pages <em>(turn off before sharing)</em></span>
+        </label>
+        <div class="row-actions">
+          <button class="btn btn-small btn-gold" type="button" id="exportJs"><i data-lucide="download"></i><span>Download custom.js</span></button>
+          <button class="btn btn-small" type="button" id="exportJson"><i data-lucide="file-json"></i><span>Export settings</span></button>
+          <label class="btn btn-small">
+            <i data-lucide="upload"></i><span>Import settings</span>
+            <input type="file" id="importInput" accept=".json,.js,application/json,text/javascript" hidden />
+          </label>
+          <button class="btn btn-small btn-ghost btn-danger" type="button" id="resetAll"><i data-lucide="rotate-ccw"></i><span>Start over</span></button>
+        </div>
+      </section>
+    </form>
+
+    <!-- Live preview -->
+    <aside class="preview" aria-label="Live preview">
+      <div class="preview-sticky">
+        <div class="preview-tabs" role="tablist" aria-label="Preview page">
+          <button type="button" role="tab" data-page="index.html?preview=1" aria-selected="false">Envelope</button>
+          <button type="button" role="tab" data-page="index.html?preview=1&amp;letter=open" aria-selected="false">Letter</button>
+          <button type="button" role="tab" data-page="celebration.html?preview=1" aria-selected="true">Celebration</button>
+        </div>
+        <div class="device" id="device">
+          <iframe id="previewFrame" title="Live preview of the celebration" loading="lazy"></iframe>
+        </div>
+        <div class="preview-foot">
+          <button class="btn btn-small btn-ghost" type="button" id="previewReload"><i data-lucide="rotate-ccw"></i><span>Replay</span></button>
+          <div class="segmented segmented-small" role="radiogroup" aria-label="Preview size">
+            <label><input type="radio" name="previewSize" value="desktop" checked /><span>Desktop</span></label>
+            <label><input type="radio" name="previewSize" value="phone" /><span>Phone</span></label>
+          </div>
+        </div>
+      </div>
+    </aside>
+  </div>
+
+  <p class="toast-bar" id="toast" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Happy birthday!</title>
+  <meta name="description" content="An interactive 3D birthday celebration." />
+  <meta name="theme-color" content="#1a0c12" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%23d6b273%27 stroke-width=%272%27 stroke-linecap=%27round%27 stroke-linejoin=%27round%27%3E%3Crect x=%273%27 y=%278%27 width=%2718%27 height=%274%27 rx=%271%27/%3E%3Cpath d=%27M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5%27/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Italiana&family=Jost:wght@400;500&family=Pinyon+Script&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/celebration.css" />
+
+  <!-- Settings first: they set the theme colors before the page paints -->
+  <script src="js/config.js"></script>
+  <script src="js/custom.js"></script>
+  <script src="js/lib/themes.js"></script>
+  <script src="js/lib/settings.js"></script>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+      }
+    }
+  </script>
+  <!-- Project scripts are classic scripts (no type="module") so a double-click (file://) works -->
+  <script src="js/lib/icons.js" defer></script>
+  <script src="js/lib/anim.js" defer></script>
+  <script src="js/lib/kit.js" defer></script>
+  <script src="js/lib/transition.js" defer></script>
+  <script src="js/photos-data.js" defer></script>
+  <script src="js/celebration/cake.js" defer></script>
+  <script src="js/celebration/gallery.js" defer></script>
+  <script src="js/celebration/effects.js" defer></script>
+  <script src="js/celebration.js" defer></script>
+  <script src="js/celebration/music.js" defer></script>
+  <!-- Three.js from the CDN through a dynamic import() (allowed on file://); exposes window.THREE -->
+  <script>
+    Promise.all([import('three'), import('three/addons/environments/RoomEnvironment.js')])
+      .then(function (m) {
+        window.THREE = Object.assign({ RoomEnvironment: m[1].RoomEnvironment }, m[0]);
+        dispatchEvent(new Event('three-ready'));
+      })
+      .catch(function () {
+        window.THREE_FAILED = true;
+        dispatchEvent(new Event('three-error'));
+      });
+  </script>
+</head>
+<body class="page-celebration">
+  <canvas id="scene" aria-hidden="true"></canvas>
+
+  <!-- Background music (loops). Starts on its own or on the first interaction. -->
+  <audio id="bgMusic" loop preload="auto"></audio>
+  <button class="music-btn" id="musicBtn" type="button" aria-label="Play the music" aria-pressed="false"></button>
+
+  <!-- Title -->
+  <header class="hero">
+    <h1 class="hero-title" id="heroTitle" aria-label="Happy birthday!">
+      <span class="hero-kicker" data-split data-text="celebration.kicker">Happy birthday,</span>
+      <span class="hero-name" data-split data-text="celebration.title">Friend!</span>
+    </h1>
+    <p class="hero-dedication" data-text="celebration.dedication" data-optional></p>
+  </header>
+
+  <p class="toast" id="toast" role="status" aria-live="polite"></p>
+
+  <!-- Controls -->
+  <nav class="controls" aria-label="Interactions">
+    <p class="controls-hint"><i data-lucide="mouse-pointer-click"></i><span>Tap the cake, the candles or any photo</span></p>
+    <div class="controls-row">
+      <button class="btn" id="blowBtn" type="button"><i data-lucide="wind"></i><span>Blow out the candles</span></button>
+      <button class="btn btn-gold" id="surpriseBtn" type="button"><i data-lucide="sparkles"></i><span>Reveal the surprise</span></button>
+      <button class="btn btn-icon" id="letterBtn" type="button" aria-label="Back to the letter" title="Back to the letter"><i data-lucide="mail"></i></button>
+    </div>
+  </nav>
+
+  <!-- Surprise card -->
+  <div class="overlay surprise" id="surpriseCard" aria-hidden="true" role="dialog" aria-label="Surprise message">
+    <article class="card">
+      <span class="card-icon" id="cardIcon"></span>
+      <h2 class="card-title" data-text="celebration.cardTitle">Make a wish</h2>
+      <p data-text="celebration.cardMessage" data-optional></p>
+      <p class="card-sign" data-text="celebration.cardSign" data-optional></p>
+      <button class="btn btn-gold" id="cardClose" type="button"><i data-lucide="party-popper"></i><span>Keep celebrating</span></button>
+    </article>
+  </div>
+
+  <!-- Photo viewer -->
+  <div class="overlay lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-label="Photo viewer">
+    <figure class="lb-figure">
+      <img id="lbImg" alt="" />
+      <figcaption id="lbCaption"></figcaption>
+    </figure>
+    <button class="btn btn-icon lb-btn lb-close" id="lbClose" type="button" aria-label="Close"><i data-lucide="x"></i></button>
+    <button class="btn btn-icon lb-btn lb-prev" id="lbPrev" type="button" aria-label="Previous photo"><i data-lucide="chevron-left"></i></button>
+    <button class="btn btn-icon lb-btn lb-next" id="lbNext" type="button" aria-label="Next photo"><i data-lucide="chevron-right"></i></button>
+  </div>
+
+  <!-- Transition / loading veil -->
+  <div class="veil" id="veil" aria-hidden="true">
+    <div class="veil-content">
+      <i id="veilIcon" data-lucide="gift"></i>
+      <p id="veilText">Preparing your surprise</p>
+    </div>
+  </div>
+</body>
+</html>
