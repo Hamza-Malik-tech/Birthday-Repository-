@@ -1,0 +1,236 @@
+/* =========================================================
+   Shared base · palette, typography, buttons and transition
+   The palette below is the default theme; js/lib/themes.js
+   overrides these variables with the chosen theme.
+   ========================================================= */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --night: #1a0c12;
+  --night-2: #241118;
+  --wine: #7a1a30;
+  --wine-deep: #2a0f18;
+  --rose: #c4475d;
+  --blush: #e9a3ab;
+  --gold: #d6b273;
+  --gold-light: #e8cc96;
+  --gold-deep: #b8925a;
+  --cream: #f7efe4;
+  --ink: #3a1d25;
+  --muted: #b39a9d;
+  --night-rgb: 26, 12, 18;
+  --gold-rgb: 214, 178, 115;
+  --gold-deep-rgb: 184, 146, 90;
+
+  --font-script: 'Pinyon Script', cursive;
+  --font-display: 'Italiana', 'Cormorant Garamond', serif;
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-ui: 'Jost', system-ui, sans-serif;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-cine: cubic-bezier(0.77, 0, 0.18, 1);
+  --gutter: 16px;
+}
+
+html,
+body {
+  height: 100%;
+  background: var(--night);
+  color: var(--cream);
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-serif);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#scene {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: manipulation;
+}
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.65rem;
+  min-height: 48px;
+  padding: 0.9rem 1.6rem;
+  border-radius: 999px;
+  border: 1px solid var(--gold);
+  background: transparent;
+  color: var(--gold);
+  font: 500 0.78rem/1 var(--font-ui);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: transform 0.35s var(--ease-out), background-color 0.35s, color 0.35s, box-shadow 0.35s, border-color 0.35s;
+  pointer-events: auto;
+  white-space: nowrap;
+}
+.btn svg {
+  width: 18px;
+  height: 18px;
+  stroke-width: 1.6;
+  flex: none;
+}
+.btn:hover {
+  transform: translateY(-2px);
+  background: rgba(var(--gold-rgb), 0.1);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn:focus-visible {
+  outline: 2px solid var(--gold-light);
+  outline-offset: 4px;
+}
+.btn-gold {
+  background: var(--gold);
+  color: var(--wine-deep);
+  box-shadow: 0 12px 34px rgba(var(--gold-rgb), 0.22);
+}
+.btn-gold:hover {
+  background: var(--gold-light);
+  box-shadow: 0 16px 44px rgba(var(--gold-rgb), 0.34);
+}
+.btn-icon {
+  width: 48px;
+  padding: 0;
+}
+
+/* ---------- Transition veil ---------- */
+.veil {
+  --vx: 50%;
+  --vy: 50%;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--wine-deep);
+  clip-path: circle(150% at var(--vx) var(--vy));
+  transition: clip-path 1.15s var(--ease-cine);
+}
+.veil.is-open {
+  clip-path: circle(0% at var(--vx) var(--vy));
+  pointer-events: none;
+}
+.veil-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  color: var(--gold);
+  transition: opacity 0.4s;
+}
+.veil.is-open .veil-content {
+  opacity: 0;
+}
+.veil-content svg {
+  width: 34px;
+  height: 34px;
+  stroke-width: 1.4;
+  animation: beat 1.3s ease-in-out infinite;
+}
+.veil-content .lucide-heart,
+.veil-content .lucide-star {
+  fill: var(--wine);
+}
+.veil-content p {
+  font: italic 400 1.25rem var(--font-serif);
+  color: var(--cream);
+  letter-spacing: 0.02em;
+}
+
+@keyframes beat {
+  0%, 100% { transform: scale(1); }
+  15% { transform: scale(1.18); }
+  30% { transform: scale(1); }
+  45% { transform: scale(1.12); }
+}
+
+/* ---------- Misc ---------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.file-notice {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 200;
+  width: min(460px, calc(100% - 32px));
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  padding: 1rem 1.2rem;
+  border-radius: 12px;
+  background: var(--cream);
+  color: var(--ink);
+  font: 400 0.9rem/1.4 var(--font-ui);
+}
+.file-notice code {
+  font-weight: 500;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.2s !important;
+  }
+}
+
+/* ---------- "Customize" shortcut (optional, see the editor) ---------- */
+.edit-btn {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top));
+  left: max(16px, env(safe-area-inset-left));
+  z-index: 40;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  height: 42px;
+  padding: 0 1rem 0 0.85rem;
+  border-radius: 999px;
+  border: 1px solid rgba(var(--gold-rgb), 0.35);
+  background: rgba(var(--night-rgb), 0.6);
+  color: var(--gold);
+  font: 500 0.66rem/1 var(--font-ui);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  text-decoration: none;
+  opacity: 0.55;
+  transition: opacity 0.3s, border-color 0.3s;
+}
+.edit-btn svg { width: 16px; height: 16px; stroke-width: 1.6; }
+.edit-btn:hover,
+.edit-btn:focus-visible { opacity: 1; border-color: var(--gold); }
+.edit-btn:focus-visible { outline: 2px solid var(--gold-light); outline-offset: 3px; }
+.is-reading .edit-btn { opacity: 0; pointer-events: none; }
+@media (max-width: 640px) {
+  .edit-btn { width: 42px; padding: 0; justify-content: center; }
+  .edit-btn span { display: none; }
+}
